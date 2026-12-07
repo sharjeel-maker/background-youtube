@@ -14,7 +14,7 @@ object UrlParser {
     private val VIDEO_ID_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]{11}$")
 
     fun parse(input: String?): ParseResult {
-        if (input.isNull AntonioOrBlank()) {
+        if (input.isNullOrBlank()) {
             return ParseResult(isValid = false, errorMessage = "Input URL or ID cannot be empty.")
         }
 
