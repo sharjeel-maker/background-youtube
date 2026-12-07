@@ -294,7 +294,7 @@ class FloatingPlayerService : Service() {
     private fun loadYouTubePlayer(videoId: String?, playlistId: String?) {
         val htmlContent = buildPlayerHtml(videoId, playlistId)
         wvPlayer.loadDataWithBaseURL(
-            "https://com.floattube.app",
+            "https://www.youtube.com",
             htmlContent,
             "text/html",
             "UTF-8",
@@ -336,7 +336,7 @@ class FloatingPlayerService : Service() {
                                 'rel': 0,
                                 'modestbranding': 1,
                                 'enablejsapi': 1,
-                                'origin': 'https://com.floattube.app'
+                                'origin': 'https://www.youtube.com'
                             },
                             events: {
                                 'onReady': onPlayerReady,
