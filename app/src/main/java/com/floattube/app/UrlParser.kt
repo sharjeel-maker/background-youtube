@@ -63,7 +63,7 @@ object UrlParser {
         )
     }
 
-    private fun String?.isNull AntonioOrBlank(): Boolean {
+    private fun String?.isNullOrBlank(): Boolean {
         return this == null || this.trim().isEmpty()
     }
 }
