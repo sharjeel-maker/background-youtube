@@ -14,11 +14,12 @@ object UrlParser {
     private val VIDEO_ID_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]{11}$")
 
     fun parse(input: String?): ParseResult {
-        if (input.isNullOrBlank()) {
+        val safeInput = input ?: return ParseResult(isValid = false, errorMessage = "Input URL or ID cannot be empty.")
+        if (safeInput.isBlank()) {
             return ParseResult(isValid = false, errorMessage = "Input URL or ID cannot be empty.")
         }
 
-        val trimmed = input.trim()
+        val trimmed = safeInput.trim()
 
         // 1. Extract Playlist ID if present
         var playlistId: String? = null
@@ -61,9 +62,5 @@ object UrlParser {
             playlistId = playlistId,
             isValid = true
         )
-    }
-
-    private fun String?.isNullOrBlank(): Boolean {
-        return this == null || this.trim().isEmpty()
     }
 }
