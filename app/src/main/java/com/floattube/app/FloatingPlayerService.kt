@@ -378,7 +378,7 @@ class FloatingPlayerService : Service() {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val network = cm.activeNetwork ?: return true
         val capabilities = cm.getNetworkCapabilities(network) ?: return true
-        return !capabilities.hasCapability(NetworkCapabilities.NETCAPABILITY_INTERNET)
+        return !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     private inner class WebAppInterface {
