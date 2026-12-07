@@ -112,13 +112,25 @@ class MainActivity : Activity() {
     }
 
     private fun openYouTubeApp() {
+        val appIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com")).apply {
+            setPackage("com.google.android.youtube")
+        }
+        val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com"))
+
         try {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com"))
-            intent.setPackage("com.google.android.youtube")
-            startActivity(intent)
+            if (appIntent.resolveActivity(packageManager) != null) {
+                startActivity(appIntent)
+            } else if (webIntent.resolveActivity(packageManager) != null) {
+                startActivity(webIntent)
+            } else {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com")))
+            }
         } catch (e: Exception) {
-            val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com"))
-            startActivity(webIntent)
+            try {
+                startActivity(webIntent)
+            } catch (e2: Exception) {
+                Toast.makeText(this, "Unable to open YouTube or browser.", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
