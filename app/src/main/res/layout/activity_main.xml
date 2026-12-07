@@ -90,7 +90,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/bg_button_stop"
-                android:text="Open YouTube & Share to FloatTube"
+                android:text="Open YouTube &amp; Share to FloatTube"
                 android:textAllCaps="false"
                 android:textColor="@color/text_white"
                 android:textSize="14sp" />
