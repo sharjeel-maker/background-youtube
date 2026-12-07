@@ -19,6 +19,7 @@ class MainActivity : Activity() {
 
     private lateinit var etUrlInput: EditText
     private lateinit var btnPlay: Button
+    private lateinit var btnOpenYouTube: Button
     private lateinit var btnStop: Button
     private lateinit var tvPermissionStatus: TextView
     private lateinit var tvErrorMessage: TextView
@@ -36,6 +37,7 @@ class MainActivity : Activity() {
 
         etUrlInput = findViewById(R.id.etUrlInput)
         btnPlay = findViewById(R.id.btnPlay)
+        btnOpenYouTube = findViewById(R.id.btnOpenYouTube)
         btnStop = findViewById(R.id.btnStop)
         tvPermissionStatus = findViewById(R.id.tvPermissionStatus)
         tvErrorMessage = findViewById(R.id.tvErrorMessage)
@@ -45,6 +47,10 @@ class MainActivity : Activity() {
 
         btnPlay.setOnClickListener {
             startFloatingPlayback(etUrlInput.text.toString())
+        }
+
+        btnOpenYouTube.setOnClickListener {
+            openYouTubeApp()
         }
 
         btnStop.setOnClickListener {
@@ -100,7 +106,19 @@ class MainActivity : Activity() {
             if (!sharedText.isNullOrBlank()) {
                 etUrlInput.setText(sharedText)
                 tvErrorMessage.visibility = View.GONE
+                startFloatingPlayback(sharedText)
             }
+        }
+    }
+
+    private fun openYouTubeApp() {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com"))
+            intent.setPackage("com.google.android.youtube")
+            startActivity(intent)
+        } catch (e: Exception) {
+            val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com"))
+            startActivity(webIntent)
         }
     }
 

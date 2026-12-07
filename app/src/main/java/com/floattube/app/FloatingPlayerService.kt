@@ -279,8 +279,15 @@ class FloatingPlayerService : Service() {
         settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
+        settings.userAgentString = "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Mobile Safari/537.36"
 
         wvPlayer.setBackgroundColor(Color.BLACK)
+        wvPlayer.webChromeClient = android.webkit.WebChromeClient()
+        wvPlayer.webViewClient = object : android.webkit.WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: android.webkit.WebResourceRequest?): Boolean {
+                return false
+            }
+        }
         wvPlayer.addJavascriptInterface(WebAppInterface(), "AndroidBridge")
     }
 

@@ -83,6 +83,18 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
+            <!-- Open YouTube App Button -->
+            <Button
+                android:id="@+id/btnOpenYouTube"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_button_stop"
+                android:text="Open YouTube & Share to FloatTube"
+                android:textAllCaps="false"
+                android:textColor="@color/text_white"
+                android:textSize="14sp" />
+
             <!-- Stop Button -->
             <Button
                 android:id="@+id/btnStop"
